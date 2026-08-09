@@ -13,4 +13,6 @@ public interface ClientUiMetadataRepository extends JpaRepository<ClientUiMetada
     Optional<ClientUiMetadata> findByClientId(String clientId);
 
     List<ClientUiMetadata> findByClientIdInAndVisibleTrue(Collection<String> clientIds, Sort sort);
+
+    List<ClientUiMetadata> findAllByVisibleTrue(Sort sort);
 }
