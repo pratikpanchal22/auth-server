@@ -313,6 +313,11 @@ public class AdminController {
             model.addAttribute("editMode", false);
             return "admin/client-form";
         }
+        if (form.isVisible() && (form.getLaunchUrl() == null || form.getLaunchUrl().isBlank())) {
+            br.rejectValue("launchUrl", "required.when.visible", "Launch URL is required to show this app on the /apps page");
+            model.addAttribute("editMode", false);
+            return "admin/client-form";
+        }
         if (clientRepository.findByClientId(form.getClientId()) != null) {
             br.rejectValue("clientId", "duplicate", "Client ID already exists: " + form.getClientId());
             model.addAttribute("editMode", false);
@@ -345,6 +350,12 @@ public class AdminController {
         if (existing == null) return "redirect:/admin/clients";
 
         if (br.hasErrors()) {
+            model.addAttribute("clientInternalId", id);
+            model.addAttribute("editMode", true);
+            return "admin/client-form";
+        }
+        if (form.isVisible() && (form.getLaunchUrl() == null || form.getLaunchUrl().isBlank())) {
+            br.rejectValue("launchUrl", "required.when.visible", "Launch URL is required to show this app on the /apps page");
             model.addAttribute("clientInternalId", id);
             model.addAttribute("editMode", true);
             return "admin/client-form";
